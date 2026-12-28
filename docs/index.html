@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <title>HinkalShield BNB v1.0.0 — Agentic Private Payment Rail &amp; Selective-Disclosure Studio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1224'/%3E%3Cpath d='M16 4l10 4v8c0 6.2-4.2 10.6-10 12-5.8-1.4-10-5.8-10-12V8l10-4z' fill='none' stroke='%2338bdf8' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='15' r='3.5' fill='%2310b981'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="badge-row">
+          <span class="badge">HackQuest BNB Privacy Hackathon — Hinkal Track</span>
+          <span class="badge badge-ok" id="hero-live-badge">BSC Mainnet (56) Live Proof Loading...</span>
+          <span class="badge" id="hero-parity-badge">3-Way Keccak-256 Parity Pending</span>
+        </div>
+        <h1>HinkalShield BNB v1.0.0</h1>
+        <p class="lead">
+          Policy-enforced agentic private payment rail, 4-mode Hinkal relayer guard, revocable latest-root
+          compliance verifier, and selective-disclosure auditor studio anchored to live Hinkal Protocol
+          contracts on BNB Smart Chain.
+        </p>
+      </header>
+
+      <!-- Section 1: Live Verified Hinkal BNB Chain Telemetry -->
+      <section class="panel" aria-labelledby="sec-live">
+        <div class="panel-head">
+          <h2 id="sec-live">1. Live Read-Only BNB Smart Chain (56 &amp; 97) Hinkal Proof</h2>
+          <span class="badge badge-ok" id="receipt-timestamp">Verified timestamp loading...</span>
+        </div>
+        <p class="panel-sub">
+          Read-only JSON-RPC snapshot ($0 gas, zero private keys) verifying all five live Hinkal Protocol
+          contracts on BSC Mainnet, their bidirectional pointers, live pool Merkle root, and authorized
+          relayer store.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">BSC Mainnet Block</div>
+            <div class="kpi-val" id="kpi-bsc-block">--</div>
+            <div class="kpi-meta" id="kpi-bsc-chain">Chain ID 56</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">BSC Testnet Block</div>
+            <div class="kpi-val" id="kpi-tbsc-block">--</div>
+            <div class="kpi-meta">Chain ID 97</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Live Hinkal Relayers</div>
+            <div class="kpi-val" id="kpi-relayers">--</div>
+            <div class="kpi-meta" id="kpi-relayed-txs">-- live relayed txs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Hinkal Pool Balance</div>
+            <div class="kpi-val" id="kpi-pool-bnb">--</div>
+            <div class="kpi-meta" id="kpi-pointers">Pointer verification...</div>
+          </div>
+        </div>
+
+        <dl class="kv-list">
+          <div class="kv-row">
+            <dt>Live Hinkal Pool Root</dt>
+            <dd class="mono-wrap" id="live-pool-root">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Receipt SHA-256</dt>
+            <dd class="mono-wrap" id="live-receipt-sha">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Verified RPC Endpoints</dt>
+            <dd class="prose-wrap" id="live-rpc-urls">--</dd>
+          </div>
+        </dl>
+
+        <div class="table-scroll mt-14">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>BSC Mainnet (56) Address</th>
+                <th>Bytecode</th>
+                <th>On-Chain Balance</th>
+              </tr>
+            </thead>
+            <tbody id="contracts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive 4-Mode Envelope Builder & Exact BigInt Economics -->
+      <section class="panel" aria-labelledby="sec-builder">
+        <div class="panel-head">
+          <h2 id="sec-builder">2. Interactive 4-Mode Hinkal Envelope Builder &amp; Agent Guardrail Studio</h2>
+          <span class="badge" id="salt-source-badge">Dual 256-Bit CSPRNG Salts</span>
+        </div>
+        <p class="panel-sub">
+          Compute bit-exact Solidity-compatible Keccak-256 hashes (pure-JS BigInt implementation), simulate
+          agent spending guardrails with cryptographically separated off-chain blinding salt vs public
+          on-chain nullifier salt, and inspect exact BigInt relayer &amp; anonymity economics.
+        </p>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-golden">Load 3-Way Golden Vector</button>
+          <button type="button" class="btn btn-secondary" id="btn-csprng">Generate Dual 256-Bit CSPRNG Salts</button>
+          <button type="button" class="btn btn-secondary" id="btn-recompute">Recompute Envelope</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inp-mode">Hinkal Flow Mode</label>
+            <select id="inp-mode">
+              <option value="0">0 — PUBLIC_TO_PRIVATE (Shield Deposit)</option>
+              <option value="1">1 — PRIVATE_TO_PRIVATE (Shielded Settlement)</option>
+              <option value="2" selected>2 — PRIVATE_TO_PUBLIC (Private Checkout)</option>
+              <option value="3">3 — PUBLIC_TO_PUBLIC_PRIVATE_ROUTE</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-amount">Gross Amount (BNB)</label>
+            <input id="inp-amount" type="number" step="0.01" min="0.001" value="0.25" />
+          </div>
+          <div class="field">
+            <label for="inp-fee-bps">Relayer Fee (bps, 0..500)</label>
+            <input id="inp-fee-bps" type="number" step="1" min="0" max="500" value="40" />
+          </div>
+          <div class="field">
+            <label for="inp-gas-gwei">BSC Gas Price (gwei, 1..500)</label>
+            <input id="inp-gas-gwei" type="number" step="1" min="1" max="500" value="3" />
+          </div>
+          <div class="field">
+            <label for="inp-cohort">Hinkal Pool Cohort (2..1000000)</label>
+            <input id="inp-cohort" type="number" step="1" min="2" max="1000000" value="64" />
+          </div>
+          <div class="field">
+            <label for="inp-splits">Split Notes (1..8)</label>
+            <input id="inp-splits" type="number" step="1" min="1" max="8" value="2" />
+          </div>
+          <div class="field">
+            <label for="inp-cap-bnb">Policy Per-Tx Cap (BNB)</label>
+            <input id="inp-cap-bnb" type="number" step="0.05" min="0.01" value="0.50" />
+          </div>
+          <div class="field">
+            <label for="inp-epoch">Compliance Epoch (&gt;= 1)</label>
+            <input id="inp-epoch" type="number" step="1" min="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="inp-recipient-label">Off-Chain Recipient Label</label>
+            <input id="inp-recipient-label" type="text" value="vendor:bnb-cloud-inference-node-01" />
+          </div>
+          <div class="field">
+            <label for="inp-invoice">Off-Chain Invoice Reference</label>
+            <input id="inp-invoice" type="text" value="INV-2026-HINKAL-0009" />
+          </div>
+          <div class="field">
+            <label for="inp-blinding-salt">Off-Chain Blinding Salt (Private)</label>
+            <input
+              id="inp-blinding-salt"
+              type="text"
+              value="0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            />
+          </div>
+          <div class="field">
+            <label for="inp-nullifier-salt">On-Chain Nullifier Salt (Public Calldata)</label>
+            <input
+              id="inp-nullifier-salt"
+              type="text"
+              value="0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Net Settled Amount</div>
+            <div class="kpi-val" id="econ-net-bnb">--</div>
+            <div class="kpi-meta" id="econ-fee-bnb">Relayer fee: --</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Relayer Margin</div>
+            <div class="kpi-val" id="econ-margin-bnb">--</div>
+            <div class="kpi-meta" id="econ-gas-bnb">Est. gas: --</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Shannon Entropy</div>
+            <div class="kpi-val" id="econ-entropy">--</div>
+            <div class="kpi-meta" id="econ-anon-set">Anonymity set: --</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Single-Tx Linkability</div>
+            <div class="kpi-val" id="econ-linkability">--</div>
+            <div class="kpi-meta" id="econ-policy-state">Guardrail check...</div>
+          </div>
+        </div>
+
+        <dl class="kv-list">
+          <div class="kv-row">
+            <dt>Policy ID</dt>
+            <dd class="mono-wrap" id="out-policy-id">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Commitment Hash</dt>
+            <dd class="mono-wrap" id="out-commitment">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Selective-Disclosure Tag</dt>
+            <dd class="mono-wrap" id="out-disclosure">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Nullifier Hash</dt>
+            <dd class="mono-wrap" id="out-nullifier">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>Signed Envelope Hash</dt>
+            <dd class="mono-wrap" id="out-envelope">--</dd>
+          </div>
+          <div class="kv-row">
+            <dt>3-Way Parity Status</dt>
+            <dd class="prose-wrap" id="out-parity-status">--</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Section 3: Explicit Privacy Boundary Matrix + Selective-Disclosure Auditor -->
+      <section class="panel" aria-labelledby="sec-privacy">
+        <div class="panel-head">
+          <h2 id="sec-privacy">3. Explicit Privacy Boundary &amp; Auditor Selective-Disclosure Verifier</h2>
+          <span class="badge" id="boundary-mode-badge">Mode 2 — PRIVATE_TO_PUBLIC</span>
+        </div>
+        <p class="panel-sub prose-wrap" id="boundary-summary">
+          Inspect exactly which transaction fields stay private versus what remains public on BNB Smart
+          Chain for the selected Hinkal flow mode.
+        </p>
+
+        <div class="two-col">
+          <div class="boundary-card">
+            <h3>What Stays Private (Shielded / Off-Chain)</h3>
+            <ul id="list-private"></ul>
+          </div>
+          <div class="boundary-card">
+            <h3>What Remains Public (On-Chain BNB Ledger)</h3>
+            <ul id="list-public"></ul>
+          </div>
+        </div>
+
+        <div class="status-banner mt-12" id="boundary-compliance">
+          Compliance note loading...
+        </div>
+
+        <div class="mt-18">
+          <h3>Auditor Selective-Disclosure Verification</h3>
+          <p class="panel-sub">
+            An authorized compliance auditor verifies off-chain invoice &amp; recipient metadata against the
+            on-chain commitmentHash and disclosureTag without exposing raw viewing secrets on-chain.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-verify-audit">Verify Matching Auditor Disclosure</button>
+            <button type="button" class="btn btn-danger" id="btn-tamper-audit">Simulate Tampered Invoice</button>
+          </div>
+          <div class="status-banner" id="audit-verdict">
+            Click a button above to run deterministic selective-disclosure verification.
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>HinkalShield BNB v1.0.0 — Zero external CDN dependencies, Strict-CSP static studio</span>
+        <span>Hinkal Core BSC (56): <code>0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4</code></span>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "schema": "hinkalshield-bnb-live-receipt/v1",
+  "version": "1.0.0",
+  "verifiedAtVn": "2026-12-28 19:20:10 +07:00 (gio VN)",
+  "mode": "read-only-live-rpc-zero-gas",
+  "bscMainnet": {
+    "chainId": 56,
+    "rpcUrl": "https://bsc-dataseed.binance.org",
+    "blockNumber": 141982898,
+    "gasPriceWei": "50000000",
+    "bidirectionalPointerVerified": true,
+    "walletToEmporiumVerified": true,
+    "liveHinkalPoolRootHash": "0x05d2f2a4df9c5b0632327d4bbd68391a0061ea037e429a605fea8f1cb685d562",
+    "contracts": [
+      {
+        "name": "Hinkal",
+        "address": "0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4",
+        "deployed": true,
+        "bytecodeBytes": 22454,
+        "codeHash": "0xeca2c23edb4c59b17c1c7e0e02e874d6689d784b7f7f37f03fb75401ce45ab80",
+        "balanceWei": "548052934533696781",
+        "balanceBnb": "0.548052934533696781",
+        "owner": "0x65C649917Df3359FbADdf262adb8Aa8e486897c0"
+      },
+      {
+        "name": "HinkalHelper",
+        "address": "0x22EC8949E47795E01A8e42D60f7681075071fD95",
+        "deployed": true,
+        "bytecodeBytes": 14428,
+        "codeHash": "0x5cc702b2d018e7e8f78c03154e67c20b73bb3a1d2fd46b0e70f41ac67bf7a935",
+        "balanceWei": "0",
+        "balanceBnb": "0",
+        "owner": "0x65C649917Df3359FbADdf262adb8Aa8e486897c0"
+      },
+      {
+        "name": "HinkalWrapper",
+        "address": "0x0fAb8C78cC588D2dc2B96971685747FC980c08fb",
+        "deployed": true,
+        "bytecodeBytes": 5611,
+        "codeHash": "0x5d9eb8ceb269982e459873e54fb6d1fb4a4ab37e3cbb572623350e4d0c924393",
+        "balanceWei": "0",
+        "balanceBnb": "0",
+        "owner": "0xBdc77a0c69f13207aCB70a6981Cad60B4c1D1942"
+      },
+      {
+        "name": "HinkalWallet",
+        "address": "0xb34e79F356aBd059DF1B1ef0A136Db65f6659e49",
+        "deployed": true,
+        "bytecodeBytes": 3589,
+        "codeHash": "0x05ef7c977e76ff165c4903ca32fd6d1cf94e0982856711abb1a0338546570299",
+        "balanceWei": "0",
+        "balanceBnb": "0",
+        "owner": null
+      },
+      {
+        "name": "Emporium",
+        "address": "0x0AEcD18E04FB5263155476059fDcAA41a8efF0F9",
+        "deployed": true,
+        "bytecodeBytes": 2227,
+        "codeHash": "0x4d9be648c5bf39973670d9f8b481d5d0b971e6a2db2deccc6b98cde21c5dd83e",
+        "balanceWei": "0",
+        "balanceBnb": "0",
+        "owner": null
+      }
+    ],
+    "liveRelayStoreCount": 2,
+    "liveRelayers": [
+      {
+        "address": "0xE6bDF21Ecd55358aF595D3f5Eea912A8e82ECA5e",
+        "balanceWei": "187326897576285922",
+        "balanceBnb": "0.187326897576285922",
+        "txCount": 595
+      },
+      {
+        "address": "0xB8D5E90d8Baf0650e5b9D6bb988c6dd206F4BaaD",
+        "balanceWei": "104516746071438541",
+        "balanceBnb": "0.104516746071438541",
+        "txCount": 808
+      }
+    ],
+    "totalRelayedTxCount": 1403
+  },
+  "bscTestnet": {
+    "chainId": 97,
+    "rpcUrl": "https://data-seed-prebsc-1-s1.binance.org:8545",
+    "blockNumber": 151109003,
+    "gasPriceWei": "100000000"
+  },
+  "goldenVectorParity": {
+    "chainId": "97",
+    "guardAddress": "0x0000000000000000000000000000000000009009",
+    "policyId": "0xb28c2ad180f6bba0afb6bec7e0e527fade966f9ab467a7d04dc804fef3e6e519",
+    "commitmentHash": "0x4d017a803db64c18bc3a66511404f1ba29e14594bf7e6d6cbd0283667a37cbad",
+    "disclosureTag": "0x59e6014a88a03f945b168546019c4c0c89eac48c92860081fb15fb8f743ead98",
+    "nullifierHash": "0x33ecf2977937fa63953cfb62c70c68f91b6342cb77cf7f05e12658bb87cc4c34",
+    "envelopeHash": "0x0043135256edcc7ef102331fa29f946383f9e8d5f8ceba74472e24ab8f7b4001"
+  },
+  "receiptSha256": "ca59fff6b974cef3bd54d1c47e33c511f548f22db8fc088a9e21e0c8276dd272"
+}

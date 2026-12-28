@@ -1,0 +1,1 @@
+Introducing HinkalShield BNB v1.0.0 for the BNB Chain Privacy Hackathon Hinkal Track: policy-enforced agentic private payments, 4-mode Hinkal relayer guard, and selective-disclosure auditor studio verified live on BSC Mainnet. #BNBChain #Hinkal

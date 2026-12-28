@@ -1,0 +1,42 @@
+{
+  "name": "hinkalshield-bnb",
+  "version": "1.0.0",
+  "description": "Policy-enforced agentic private payment rail, 4-mode Hinkal relayer guard, and selective-disclosure audit envelope for Hinkal Protocol on BNB Chain.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "hinkalshield-bnb": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "node dist/cli.js",
+    "test": "node --test dist/test/*.test.js",
+    "verify:live": "node dist/cli.js verify-live --out reports/hinkalshield_bnb_verified_receipt.json --mirror-docs docs/data/verified_hinkal_receipt.json",
+    "golden": "node dist/cli.js golden-vector",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "bnb-chain",
+    "bsc",
+    "hinkal",
+    "privacy",
+    "zk",
+    "agent-payments",
+    "selective-disclosure",
+    "relayer",
+    "foundry",
+    "solidity"
+  ],
+  "dependencies": {
+    "viem": "^2.38.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
