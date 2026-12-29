@@ -4,6 +4,8 @@
 
 Built for the **HackQuest — BNB Chain Privacy Hackathon (Hinkal Track: Private Transactions on BNB Chain)**.
 
+> **Live Interactive Studio (GitHub Pages)**: [https://duongynhi000006-tech.github.io/hinkalshield-bnb/](https://duongynhi000006-tech.github.io/hinkalshield-bnb/) · **Demo Video**: [https://youtu.be/qyMPz64PjGA](https://youtu.be/qyMPz64PjGA) · **X Launch Post**: [https://x.com/chutuoc18/status/2137538659499041055](https://x.com/chutuoc18/status/2137538659499041055)
+
 > **Live On-Chain Status**: Read-only BNB Smart Chain Mainnet (`56`) and BSC Testnet (`97`) RPC verification (`$0` gas, zero private keys) confirms all five deployed Hinkal Protocol contracts, their live bidirectional pointers, live BN254 shielded Merkle pool root, and both live authorized BSC relayers. Custom `HinkalShieldGuard.sol` has not yet been deployed to BSC Mainnet (`$0` capital policy); all contract invariants are verified offline via Foundry (`20/20 PASS`) and cross-verified bit-for-bit against the TypeScript SDK (`9/9 PASS`) and browser studio.
 
 ---
@@ -23,7 +25,7 @@ Autonomous AI agents, on-chain treasury bots, and merchant payout pipelines oper
 
 Captured via `npm run verify:live` (`reports/hinkalshield_bnb_verified_receipt.json` bit-identical to `docs/data/verified_hinkal_receipt.json`):
 
-- **Verified At**: `2026-12-28 19:20:10 +07:00 (gio VN)`
+- **Verified At**: `2026-12-28 19:20:10 UTC+7`
 - **BSC Mainnet (`56`) Block**: `#141,982,898` (`https://bsc-dataseed.binance.org`)
 - **BSC Testnet (`97`) Block**: `#151,109,003` (`https://data-seed-prebsc-1-s1.binance.org:8545`)
 - **Bidirectional Pointer Verified**: `Hinkal.hinkalHelper() == HinkalHelper` and `HinkalHelper.hinkalAddress() == Hinkal` (`true`)
@@ -99,6 +101,16 @@ Zero hardcoded magic percentages:
 - `shannonEntropyMilliBits = round(log2(effectiveAnonymitySet) * 1000)`
 - `singleTxLinkabilityBps = ceil(10_000 / effectiveAnonymitySet)`
 
+### 3.6 Hinkal SDK, API, WaaS & MCP Agentic Integration Surface
+
+HinkalShield BNB is designed as a drop-in **CFO policy guardrail & MCP tool layer** sitting directly above **Hinkal SDK / API / WaaS** and Hinkal's live BSC contracts (`IHinkalCore`, `IHinkalHelper`, `IHinkalWallet`):
+
+| Integration Layer | Concrete Surface in HinkalShield BNB | Role in Agentic Private Payments |
+| :--- | :--- | :--- |
+| **Hinkal On-Chain Core & Relayer API** | `syncFromLiveHinkal()` reads live `Hinkal.getRootHash()` (`0x05d2f2...`) and `HinkalHelper.getRelayStore()` (`2` live BSC relayers, `1,403` relayed txs) | Anchors every shielded settlement envelope to real BSC Hinkal state and live relayer allowlists |
+| **Hinkal SDK / WaaS Guardrail Wrapper** | `HinkalShieldGuard.sol` + TypeScript SDK (`src/policy.ts`, `src/crypto.ts`, `src/economics.ts`) enforcing `maxPerTxWei`, `maxWindowWei`, `maxRelayerFeeBps`, and 4-mode routing (`0..3`) | Lets WaaS / corporate treasury wallets delegate bounded private spending to AI agents without exposing principal treasury keys |
+| **MCP (Model Context Protocol) Tool Schema** | Deterministic CLI commands (`verify-live`, `build-envelope`, `golden`) map `1:1` to 4 read/prepare MCP tools: `hinkal_quote_shielded_payment`, `hinkal_build_dual_salt_envelope`, `hinkal_verify_policy_limits`, and `hinkal_audit_selective_disclosure` | Gives Claude / Cursor / autonomous treasury agents structured, schema-validated private BSC payment preparation where private `blindingSalt` and viewing secrets stay strictly off-chain |
+
 ---
 
 ## 4. Verified Contract Sizes, Gas Report & Test Matrix (`29 / 29 PASS`)
@@ -163,9 +175,9 @@ forge test --offline -vv --gas-report
 forge build --offline --sizes
 ```
 
-### Static GitHub Pages Studio (`docs/`)
+### Live GitHub Pages Studio (`docs/`)
 
-Serve `docs/` locally with any static server (or deploy via GitHub Pages `/docs`):
+Open the live deployment at [https://duongynhi000006-tech.github.io/hinkalshield-bnb/](https://duongynhi000006-tech.github.io/hinkalshield-bnb/) (or serve `docs/` locally with any static server):
 
 - Zero external CDN scripts, strict Content-Security-Policy (`default-src 'self'; script-src 'self'; style-src 'self'`), inline SVG favicon, zero horizontal overflow across `1440x900` desktop and `390x844` mobile viewports.
 
